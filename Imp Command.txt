@@ -1,0 +1,921 @@
+﻿find . -type f -name "*" | xargs egrep --color -iln 'err|excep|unavailable' recordingwriter_debug.log |xargs ls -lrt
+find . -type f -name "*" | xargs egrep --color -iln 'err|excep|unavailable' recordingwriter_debug.log |xargs ls -lrt
+egrep --color -n 'err|excep|unavailable' recordingwriter_debug.log
+
+grep "01/Oct/2016:1[3-4]:2[0-5]" access.log |grep 400 |wc -l  	------- check the error log between 13:20 to 14:25 and count
+grep "01/Oct/2016:1[3-4]:[2-3]0" access.log |grep 400 |wc -l  	------- check the error log between 13:20 to 14:30
+grep "2[3-7]/Sep/2011" access.log  
+
+sed -n '/12\/Feb\/2016\:1[4-8]:[0-9][0-9]/p' /tmp/logs.txt
+sed -n '/12\/Feb\/2016\:1[4-8]:[0-59]/p' /tmp/logs.txt
+sed -n '/Nov 18 22:17:20/,/Nov 18 23:17:40/p'                          	------- log for five days  for 5 days data 
+
+
+sed -n '/2018-12-12 23:42/,/2018-12-12 11:42/p' fo.log       ---2018-12-12 21:23
+
+
+sed -n '/2018-12-13 01:38/,/2018-12-13 01:38/p' fo.log
+grep "executing database interface" fo.log |grep -i 'error'
+
+
+grep -n '2018-12-12 2:[1-1][0-9]' testfile.txt | head -1
+grep -n '2018-08-23 12:[0-9][0-9]' testfile.txt | tail -1
+
+
+================================================================
+grep "01/Oct/2016" access.log | awk '{print $10}' | sort | uniq -c   
+
+cat file.txt1 | awk '{print $10 " " $11 " "$1}'                 -----print the multiple field from the line     
+or 
+ cat file.txt1 | awk '{print $10 "--" $11 "--"$1}'
+ 
+ cat -f file.txt1 | awk '$15 < 20 {print $10 " " $11 " "$15}'   ----print the value for $15 < 20
+ 
+ now=`date`
+rear=`date '+%d-%m-%Y'`
+ch='date -d "1 hour ago" "+%m/%d/%Y - %H:%M:%S"'
+che='date -d "1 hour ago" "+%Y%m%d - %H:%M:%S"'
+
+
+==========================================
+ls -lrt |tail -2
+
+==================================================
+
+CPU
+lscpu   --gives the output of core
+
+==========================================
+top -c                                                          ----- command to  check the  CPU ussage
+
+top -b n 1| grep  'Cpu(s)'|awk -F, '{print \$4}'
+top -b n 1| grep  'Mem'|awk -F, '{print \$1 \$2 \$3}'
+
+top -b -n 1 | awk '{if (NR <=7) print; else if ($8 == "D") {print; count++} } END {print "Total status D (I/O wait probably): "count}'
+
+vmstat -s
+
+ipstat
+
+free -m
+
+ps u -C httpd | awk '{sum += $3} END {print sum}'
+
+mpstat -P ALL
+
+sar -u 2 3         ---gives the CPU utilization
+
+iftop -to monitor the network traffic ...
+
+
+to check the perticular port is up or not
+netstat -tunlp | grep 443
+netstat -an |grep 3306|wc -l
+
+
+--- ping command and trace output----
+
+jioapp@msath02p1.mum1.rjil.com: ~$ ping api.ril.com
+jioapp@msath02p1.mum1.rjil.com: ~$ traceroute api.ril.com
+
+route -n
+traceout6 this is for IPV6
+===========================================================
+
+------How to check ipv6------
+hostname -I
+2405:200:a10:fb01:8edc:d4ff:fea8:cb0
+ping6 2405:200:a10:fb01:8edc:d4ff:fea8:cb0
+=========================================================
+
+
+------linux command to kill multiple pids.-----------------------
+
+ps -ef | grep epc_prod_news.jar | grep -v grep
+
+kill -9 `ps -ef | grep epc_prod_news.jar | grep -v grep | awk '{print $2}'`
+
+
+====================================================================
+
+locate certificate
+
+tail -f sepa.log |grep "ERROR"
+tail -f sepa.log |egrep -i 'Exception | error'
+tail -f sepa.log |egrep -i 'exception'
+
+cat /var/log/varnish/varnish-access_2016091811.log |grep series.json |  awk '{print \$10}' | sort | uniq -c
+zcat error.log-20160731.gz |less
+zcat error.log-20160731.gz |grep -i  "01/AUG/2016"
+cat /var/log/drm/licensemanager2/licensemanager.log |grep -i "2016-08-05" |grep -i "exception"
+
+
+=======================================================
+Check the particular word in dir using recursive grep command
+
+grep -r /home/ec2-user/SECO/pre.log *
+===================================================================
+
+yum list installed | grep -i glib
+
+--TO check the bond value--
+ethtool bond0
+
+[jioapp@sklktcdnlba01 ~]$  telnet 49.44.53.74 80
+Trying 49.44.53.74...
+Connected to 49.44.53.74.
+Escape character is '^]'.
+traceroute 124.124.210.94
+
+wget URL    -it gets the url from net to download something 
+
+sudo su -
+
+sudo -i
+	
+netstat -tulpn |grep 443
+========================================================================
+free -h  or free -g 
+
+listing of the as per the size
+
+ls -al |sort
+=============To Check the memory size===============================
+df -k 
+df -g
+df -m
+
+find . -size +100M | xargs du -sm
+
+$ du -sm *
+ls |xargs du -sg 
+
+
+df -g .
+
+du sg *
+
+du -sch *
+du -csh /dir
+
+
+du -sh * | sort -hr | head -n2
+du -sh * |grep G
+
+ls |xargs du -sh
+du -sh * |grep G
+du -sh * |grep M
+df -h|grep -a /home
+du -sh /home/*
+
+[root@SMUMAPI044 var]# df -h
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       700G  174G  490G  27% /
+t
+[root@SMUMAPI044 var]# df -hT /var
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/sdb1      ext4  985G  692G  243G  75% /var
+
+======================================================================
+----split command ----
+split -l 1000000 sepa.log
+========================================================================
+
+-----send file to mailbox-------------------
+
+echo 'PFA report' |mailx -s "Today's DS Response Time Report" -a /tmp/CDN_DS_IP_List.txt -r kalpesh.pawar@ril.com kalpesh.pawar@ril.comss
+
+uuencode file.txt file.txt |mailx kalpesh.pawar@citi.com  ---command for linux
+
+
+
+
+/usr/local/bin/scp
+
+scp file1.txt file2.txt kp17733@altamwv1:/tmp/kalpesh
+
+or
+
+scp kp17733@altamwv1:/tmp/kalpesh/file.tar .
+
+
+For JIO 
+
+scp root@10.137.6.197:/root/jbcs.txt .
+
+scp jbcs.txt sasoro@10.137.6.199:/home/sasoro
+
+====
+for i in 10.137.6.199 
+do
+    scp jbcs.txt sasoro@$i:/home/sasoro
+done
+
+for i in cat.txt
+  do 
+      ping -c 2 $i
+  done >> file.txt	  
+ 
+
+
+for i in 10.137.6.199 10.137.2.7
+do
+    scp jbcs.txt sasoro@$i:/tmp
+done
+
+================================================================================================
+
+tar -cvf sdd.tar /opt/bin/sdd
+
+gzip sdd.tar
+
+gunzip sdd.tar.gz
+
+tar -xvf sdd.tar
+
+==========================================================================================================
+cp -prh 1.0.A3 1.0.A4
+
+switch default symlink 
+
+ln -sf 1.0.A4 default
+
+==================================================================================================================
+chown -R ndmhubeng:altosys /ndmhub/sepa
+
+=======================================
+PS1='ndmhubeng $PWD $>'
+PS1='altoeng $PWD $> '
+
+ulimit -a
+set -o vi
+
+export TMOUT=0
+============================================================
+
+:%s/sdd_pte/sdd_dev/g
+
+perl -p -i -e 's#<ABC>#<PQR>#g' *.I
+perl -p -i -e "s#vishal#kaaaa#g" dharmendra.txt
+
+/usr/bin/perl -p -i -e 's#unix#linux#g' file
+sed -i '2s/hi/Hello/' file
+
+Add the line at the start of the file
+sed -i '1i\'"I am fine man" $Filename
+
+Add the line at the end of file
+sed -i '$ a\'"DATTAAAA" $Filename
+
+==========================================================================
+Script for accesssing data from many servers
+
+for i in `cat /home/vinod/all_componenet.txt`;
+do echo $i;
+ssh -t -q -o ConnectTimeout=5 -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no 
+root@$i cat /etc/passwd|awk -F ":" '{print $1}'|sort|uniq >> /home/vinod/details_users.txt;
+done
+
+for i in `cat /home/sasomonit/Test/all_componenet.txt`;
+do 
+echo $i;sshpass -p TEst@123 ssh -t -q -o ConnectTimeout=5 -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no sasomonit@$i cat /etc/passwd|awk -F ":" '{print $1}'|sort|uniq >> /home/sasomonit/Test/details_users.txt;
+done
+
+==========================================================================
+
+
+cat files.txt | awk '{print $NF} |while read line
+do
+files="$files '$line',"
+echo $files
+done
+
+cat files.txt | awk '{print $NF} |while read line
+do
+files="$files '$line',"
+echo $files
+done
+================
+while true;
+do 
+	ping -c 4 49.44.52.2|awk ' {print $7}'|cut -d '=' -f 2|egrep -v 'data.|packet' >> /tmp/file.txt;
+done	
+ 
+ for i in `cat /tmp/file.txt`
+ do 
+ if [ 1 -eq "$(echo "${i} > 1" | bc)" ]
+ then 
+ echo $i
+ fi 
+ done
+ done
+
+=======================================
+---Script to grep the output from  particular file in log file---
+ cat number.txt |while read line; 
+ do  
+ grep "$line" /home/sasoro/access.log;
+ echo $line;
+ done
+ 
+ =====================================
+
+
+=====for loop how to simulate multiple transaction ./simulateflex.ksh GB GB3 50001 X
+
+for i in 50001 500002 50003 
+do
+   ./simulateflex.ksh GB GB3 $(i) X
+   
+done
+
+===========================================================================
+==Create  files with perticular date and then create  multiple files =====
+
+------touch -t MMDDHHMMYY filename
+
+touch -t 06201230 SEPAHUB3.log
+
+---create more files
+
+i=0
+while [ $i -lt 5000 ]
+do 
+cp -p SEPAHUB3.log temp.log.$i
+let i=i+1
+done
+
+=============================================================================
+ let i=1;
+ while [ $i -lt 51 ]
+ do 
+ cp S222.I S333$i.I
+ touch S333$i.I.lock
+ let i=i+1 
+ done
+ ============================================================================
+ 
+ ----listing directory------------------- 
+ ls -d */
+ ls -l | grep '^d'
+ls -l | egrep `^d'
+ 
+ ===============================================
+ curdir=`pwd`
+ echo $curdir 
+ 
+ =========================================================================
+ 
+--------Find Commands---------
+find . |xargs grep -il 'alta*'
+
+find . -name "*" | xargs egrep -i 'Ef3-02-nl'
+
+find /opt/altodata | xargs grep -i 'txn_id'
+
+
+find . -mtime -20 |grep -v tmp
+
+find . -name error | xargs ls -l |wc -l
+
+find . -name error -exec ls -l {} \; |grep ndmhub |wc -l
+
+45
+
+---last 2 days files received
+
+find . -type f -mtime -2 -exec ls -l {} \;
+
+---copy all files to perticular directory
+
+find . -type f -mtime -1 -exec cp {} /opt/altodata/bkp1 \;
+
+
+
+find and delete files older than 5 days in a folder
+
+find /path/to/files* -mtime +5 -exec rm {} \;
+
+
+
+----------
+
+1) Find Files Under Home Directory
+
+	find /home -name tecmint.txt
+	/home/tecmint.txt
+
+2) Find Files Using Name in Current Directory
+	find . -name tecmint.txt
+
+3) Find Files Using Name and Ignoring Case
+   find /tmp -iname test.sh
+   
+4) Find Directories Using Name
+   find / -type d -name Tecmint
+   /Tecmint
+   
+5) Find PHP Files Using Name
+   # find . -type f -name tecmint.php
+./tecmint.php
+
+6) Find all PHP Files in Directory
+
+   find . -type f -name "*.php"
+./tecmint.php
+./login.php
+./index.php
+
+7) Find Files With 777 Permissions
+   find . -type f -perm 0777 -print
+   
+8) Find Files Without 777 Permissions
+  find / -type f ! -perm 777
+
+9) Find Sticky Bit Files with 551 Permissions
+   find / -perm 1551
+
+
+10)Find Read Only Files 	
+   find / -perm /u=r
+
+11) Find Executable Files
+	find / -perm /a=x
+
+12) Find Files with 777 Permissions and Chmod to 644
+	find / -type f -perm 0777 -print -exec chmod 644 {} \;
+
+13) Find Directories with 777 Permissions and Chmod to 755
+
+	find / -type d -perm 777 -print -exec chmod 755 {} \; 
+	
+14) Find and remove single File
+
+   find . -type f -name "tecmint.txt" -exec rm -f {} \;	
+   
+15) Find and remove Multiple File
+
+ find . -type f -name "*.txt" -exec rm -f {} \;
+ 
+16) Find all Empty Files
+
+   find /tmp -type f -empty
+
+17) Find all Empty Directories
+
+   find /tmp -type d -empty
+   
+18) Find all Hidden Files   
+
+    find /tmp -type f -name ".*"
+	
+19)  Find Single File Based on User
+
+   find / -user root -name tecmint.txt
+
+20) Find Last 50 Days Modified Files
+
+   find / -mtime 50
+   o find all the files which are modified 50 days back.
+   
+21)Find Last 50 Days Accessed Files
+
+   find / -atime 50
+   To find all the files which are accessed 50 days back.
+   
+22)Find Last 50-100 Days Modified Files
+
+  find / -mtime +50 –mtime -100   
+
+23)Find Changed Files in Last 1 Hour  
+
+   find / -cmin -60
+
+24)Find Modified Files in Last 1 Hour
+
+   find / -mmin -60
+
+25)Find Accessed Files in Last 1 Hour 	
+
+	find / -amin -60   
+
+26)Find 50MB Files
+
+  find / -size 50M
+  
+27)Find Size between 50MB – 100MB
+
+	find / -size +50M -size -100M
+
+28)Find and Delete 100MB Files
+	find / -size +100M -exec rm -rf {} \;
+
+29) Find Specific Files and Delete
+   find / -type f -name *.mp3 -size +10M -exec rm {} \;  
+   
+30)check the total line of all the files in a directory
+
+find . -type f -exec wc -l {} +   
+
+
+   
+============================================================================================================================
+
+------------------grep commands------------------------------------
+ 
+1) give the count of total number of txnid in the perticular directory
+
+grep TxId *.I |cut -d '>' -f2 |cut -d '<' -f1 |awk '{count=count+$0} END {print count} '
+grep -r MTAwNTA1NzkzOSM3YTE3MTExZS1jYmZiLTQ0ZmUtOWQ5MS1iNWQ1MjgxY2MyMWU * |grep -i error |grep "2016-08-16"|grep "04:18:48" |wc -l
+
+2) egrep -il 'ABC.I|DEF.I|GHI.I' * 
+
+3) grep -l -e 1234 -e 4567 *         			-------For Distict files   
+grep -e 100 -e 301 -e 401 -e 601 -e 701 -e 801 access.log
+	
+4)grep --color -n "this" demo_file 	 			--------Viewing grep output in color
+
+5)grep -Ril 'alta*' *
+
+6) grep -w abc *.I                   			-------this matches the exact string i.e "abc"
+
+7) grep -c abc *.I                   			-----count line for matches word
+
+8) grep -n abc *.I                   			------give the line number for the matching word
+
+9) :set number                       			-------display lines in vi, open file in vi  ---- 
+
+10) grep -l "abc" *					 			------ Display the file names that matches the pattern.
+
+11) grep -L "abc" *                  			-----Display the file names that do not contain the pattern.
+
+12)grep -e "Aggrawal" -e "aggrawal" -e "agrawal" file_name
+
+ 
+============================================================================================================================
+
+------------AWK COMMAND------------------------------------------
+
+Input file ----hi how r u 30
+
+1) awk '{print $2}' text.txt
+  output=how   
+  
+2) awk '{print $2 "\t" $5} text.txt  
+   output=how 30
+   
+ ------------------  
+input file for next examples
+
+1) Amit     Physics   80
+2) Rahul    Maths     90
+3) Shyam    Biology   87
+4) Kedar    English   85
+5) Hari     History   89
+  
+3)awk '/Amit/ {print $0}' marks.txt         						---matches the pattern Amit and dispaly the whole line
+ 
+ output = 1) Amit     Physics   80
+
+4)awk '/Amit/ {print $2 "\t" $4} text.txt   --output Amit 80
+
+5) awk '/Hari/{++cnt} END {print "Count = ", cnt}' marks.txt    	====counting the match pattern 	
+
+6) awk '{print $1}' <file>                        					----Take first column of a file
+
+7) awk '{print $2, \t $1}'  <file>                  				----take 1st two columns inverted
+
+8) awk '{print $1 +$2}' <file>                     					----add first two column
+
+9) awk  '/money/ '{print $NF}' <file>              					----print line with money  and print last column
+
+10) awk '$2 ~ /money/ {print $0}' <file>            				----print line with money in second colmn
+
+11) awk '$3 !~ /A$/ {print $0}' <file>               				----print line without A at the end of 3rd colun 
+
+12) awk -f command.awk file                                         ----you can write many awk commands in one file and run the script
+
+13) awk -v name=Jerry 'BEGIN {print name}'                          --- -v assigns the value to variable
+
+14)echo "12:23:11" | awk '{print $1}'   
+OutPut-12:23:11
+
+15)echo "12:23:11" | awk '{split($1,a,":"); print a[3]}'            ----split command 
+OutPut-31
+
+===Bulit in variable in awk FS, OFS, RS, ORS, NR, NF, FILENAME, FNR"
+
+Input File
+
+John,29,MS,IBM,M,Married
+Barbi,45,MD,JHH,F,Single
+Mitch,33,BS,BofA,M,Single
+Tim,39,Phd,DELL,M,Married
+Lisa,22,BS,SmartDrive,F,Married
+
+1)FS (Field Seperator)
+  awk 'BEGIN{FS=","}{print $1}' db.txt
+  
+---Output---
+John
+Barbi
+Mitch
+ Tim
+Lisa
+
+ awk -F',' '{print $1}' db.txt
+
+  John
+  Barbi
+  Mitch
+  Tim
+  Lisa
+
+2)OFS (OutPut Field Seperator)
+
+awk 'BEGIN{FS=",";OFS="^"}{print $1,$4}' db.txt
+
+John^IBM
+Barbi^JHH
+Mitch^BofA
+Tim^DELL
+Lisa^SmartDrive
+
+
+==================================================================================================================
+
+--------------SED commands in unix------
+
+
+1) sed -n '/fine/p' testdata                         	 			----its like the grep command
+
+2) sed -n '/fine/w data1' testdata                    	 			---Write/Save the output of grep command in the file data1
+
+3) sed -n '27,43w fool' testdata                      	 			---Write/Save the data from 27 to 43 line in file fool
+
+4) sed -n '25,$w fool' testdata                          			---Write/Save the data from 25 line to end of file in file "fool"
+
+
+6)  sed -i '1i\'"I am fine man" $Filename          		 			---Add the line at the start of the file
+
+7)  sed -i '$ a\'"DATTAAAA" $Filename              		 			----Add the line at the end of file
+
+8)  sed 's/unix/linux/' file.txt      					 			---replaces the word "unix" with "linux" in the file
+
+9)  sed 's/unix/linux/2' file.txt     			 		 			---Replacing the nth occurrence of a pattern in a line
+
+10)  sed 's/unix/linux/g' file.txt     			 		 			---Replacing all the occurrence of the pattern in a line.
+
+11) sed 's/unix/linux/3g' file.txt    					 			---Replacing from nth occurrence to all occurrences in a line.
+
+12) sed -n 's/unix/linux/p' file.txt  			 		 			---Printing only the replaced lines
+
+13) sed 's/unix/linux/' file.txt| sed 's/os/system/'     			----Running multiple sed commands.
+
+14) sed '3 s/unix/linux/' file.txt    			 		 			---Replacing string on a specific line number.
+
+15) sed '1,3 s/unix/linux/' file.txt 		     		 			---Replacing string on a range of lines
+
+16) sed -n '1,2p' testdata                        				    ---Printing first two lines
+
+17) sed -n '1,2!p                                   				---negation (print all the lines not to print the 1 and 2 line)
+
+18)  sed -n '5,6p' testdata                             			---Printing 5 and 6 line lines
+
+19) sed -n -e '1,2p' -e '5,6p' -e '$p' testdata   					----printing the multiple lines using -e options 
+   
+20) $ sed -n '1,2p
+    7,9p
+    $p
+    ' testdata                                       				----Selecting multiple group of lines
+
+21) sed -n '$p' testdata                         					---Print the last line
+
+22) sed '2 d' file.txt               			 					----Deleting lines.
+
+23) sed '/fine/d' testdata  >data                					----delete lines having word fine from a file
+
+24)sed '/unix/ i "Add a new line"' file.txt      					---Add a line before a match
+
+25) sed '/unix/ c "Change line"' file.txt        					---Change a line
+sed '/server 10.137.1.2/ c server 10.137.1.3' dharmendra.txt
+
+26) sed 'y/ul/UL/' file.txt                    	 					----lower to upper case
+
+27 )sed -e 's/[0-9]+/number/g' <file>         						-----Substitute pattern in a file
+
+28) sed -e 's!X!<fontcolor="FF0000">X</font>!g;  					---change all "X" to red in a html file
+
+29) sed -e '/C/s/A/B/' <infile> <outfile>        					----Change a to b but only on lines with C 
+
+30) sed -e '/I am fine/d' <infile> <outfile>       					----delete all the lines which contain "I am fine"
+
+31) sed –n ‘10p’ file1                                                                 ----Print the 10th line without using tail and head command.
+
+=====================================================================================================================
+---------------Regular Expression -----------------------
+1) Matching a list of characters : To match a selection of characters,use [].
+[Hh]ello matching lines with Hello or hello
+[0-3]  is same as [0123]
+[ak] is same as [abcdefghijk]
+[A-C] is same as [ABC]
+[A-Ca-k] is same  [ABCabcdefghijk]
+
+2)Matching a specific number of representation of a pattern
+
+grep "[0-9]\{3\}[ -]\?[[0-9]]\{4\}" file             ---this matches numbers,possibly containing a dash or whitespace in the middle 
+                                                         (first 3 have to be numbers followed by a space or a dash followed by 4 numbers)
+														 
+3) Matching one of two strings
+
+grep "cat\|dog" file matches lines containing the word "cat" or the word "dog" 
+
+														 
+=======================================================================================================================
+-----------------cut command----------------------
+
+bash-4.3$ cat players                                                                                                                                         
+	Name-Sport-Age                                                                                                                                                
+	kp-tenis-30                                                                                                                                                   
+	jp-cricket-20                                                                                                                                                 
+	rp-basketball-40                                                                                                                                              
+	sd-phelps-25    
+                                                                                                                                              
+bash-4.3$ cut -d"-" -f 1,3 players                                                                                                                               
+	Name-Age                                                                                                                                                      
+	kp-30                                                                                                                                                         
+	jp-20                                                                                                                                                         
+	rp-40                                                                                                                                                         
+	sd-25     
+
+
+d=delimiter
+f=field
+
+===========================================================================================================================
+-eq,-ne,-gt,-lt,-ge,-le
+$?   --The exit status of the last command executed.
+$$   --give the PID of current shell
+$!   --The process number of the last background command.
+$0   --The filename of the current script.
+$#   --The number of arguments supplied to a script.
+
+
+exmaple 
+
+#!/bin/ksh
+#!/bin/sh
+
+echo "File Name: $0"
+echo "First Parameter : $1"
+echo "Second Parameter : $2"
+echo "Quoted Values: $@"
+echo "Quoted Values: $*"
+echo "Total Number of Parameters : $#"
+
+output of the above script
+File Name: test.sh
+First Parameter : kalpesh
+Second Parameter : pawar
+Quoted Values: kalpesh pawar
+Quoted Values: kalpesh pawar
+Total Number of Parameters : 2
+
+======================================================================
+------Convert to uppercase and lowercase 
+
+dd for the conversion
+if =input file  of=outputfile 
+conv =convert
+ucase=uppercase 
+
+---example----------
+$ dd if=file of=file1 conv=ucase
+$ cat file1                                                                                                                                           
+THIS IS AN ASCII TEXT FILE                                                                                                                                    
+$ cat file                                                                                                                                            
+this is an ascii text file 
+
+=================================================================================
+
+how to deal with heap issue
+How to disable the crontab without touching the crontab file.
+how to copy file have seperated words .... ans -->while copying put the file in single quote ''
+What parameters do you pass while connecting to DB
+what are the prerequisites to connect the oracle DB
+What is the difference between docker and virtual machine
+what is difference between hard link and softlink	
+Why we use the ansible.
+how to check the total memory alloted to machine.(free -m,/etc/meminfo,vmstat)
+how to check the total CPU  alloted to machine.(free -m,/etc/procinfo,lscpu,nproc)
+what is the 000 permissiom
+what permission you will give to root that nobody can access the file.
+At what point the ansible failed means it didnot useful
+If application fails to start what will you check
+what is diff between cat and more 
+what is diff between the stored procedure and function
+What is the 11g in oracle(Its for grid computing,
+What is the difference between primary key and foreign key
+If there is issue with the stored procedure,how yo can rectify it
+what is diff between cmp and diff command
+If you deployed application on sunday and when you deployed it was working fine but when you come on monday it gets crashed how will you resolved it.
+suppose if any command is not running on a machine then what is that means.
+What is Object in PL SQL
+
+
+
+
+
+
+
+
+=VLOOKUP(C3,Sheet2!C:C,1,FALSE)
+=VLOOKUP(C2,Sheet2!C2:C180,1,FALSE)
+
+
+
+
+
+
+================================================================================
+
+scp -r /opt/vodv3/mdp-nodejs-api/apis/06758e99be484fca56fb/v3/home.js root@10.130.14.161:/opt/vodv3/mdp-nodejs-api/apis/06758e99be484fca56fb/v3/
+
+ scp -r keepalived.conf.cl2 root@10.130.31.46:/opt/keepalived/keepalived.conf
+ 
+ scp -r /tmp/newstand.model.php /tmp/seeall.model.php /tmp/issuenews.model.php /tmp/listpublisherid.model.php  root@$1:/var/www/html/apis/jionews/jionews-api-v
+4/src/model/;
+
+scp -r /jiomediadata/xpressnews_node/jionews/html/portal/index.html /jiomediadata/xpressnews_node/jionews/html/portal/login.html root@10.130.9.32:/root/dashboard/prod/.
+
+printf "PFA.\n\nPlease refer the apex_data.html file for subscription and user count:" | mailx -S smtp=10.137.2.24 -a  /tmp/apex_data.html -r kalpesh.pawar@ril.com -s "Report" -v kalpesh.pawar@ril.com;
+
+echo "PFA" | mailx -S smtp=10.137.2.24 -a  /opt/shell/reports/abc.csv -r uday.shaw@ril.com -s "JioBeats_dashboard" -v uday.shaw@ril.com;
+
+=============================================
+{OFS=","}  --comma seperator for excel
+
+sar -r| awk -v apiip=10.130.15.87 'BEGIN {OFS=","} (NR>3) {print $1, $2, $5, apiip, "mem"}'
+
+ssh 10.130.15.93 "sar -r| awk -v apiip=10.130.15.93 'BEGIN {OFS=\",\"} (NR>3) {print \$1, \$2, \$5, apiip, \"mem\"}'" > /opt/shell/reports/abc.csv;
+
+
+
+tail  -1000000 access81.log | awk '{arr[substr($4,2,16)"0," $10]++;} END {for (var in arr) print var "," arr[var]}'|sort
+
+
+ cat /var/log/nginx/access81.log | awk '{arr[substr($4,2,16)"0," $10]++;} END {for (var in arr) print var "," arr[var]}'
+ zcat /var/log/nginx/access81.log-20170206.gz | awk '{arr[substr($4,2,16)"0," $10]++;} END {for (var in arr) print var "," arr[var]}'| sort >> /tmp/vodorg002.csv
+ zcat /var/log/nginx/access81.log-20170206.gz | awk '{arr[substr($4,2,16)"0," $10]++;} END {for (var in arr) print var "," arr[var]}'| sort >> /tmp/vodorg002.csv
+ cat /var/log/nginx/access81.log | awk '{arr[substr($4,2,16)"0," $10]++;} END {for (var in arr) print var "," arr[var]}'| sort >> /tmp/vodorg002.csv
+ 
+
+
+
+
+
+==========================================================
+--Sunil Awk Command---
+imp----  
+tail -f prod.media.api.log| awk '(NF && /login/) {print strftime("%r", substr($0,match($0,/timestamp/)+12,10)) "\t" substr($0,match($0,/status/)+9,3) "\t" substr($0,match($0,/cache/)+9,match($0,/timestamp/)-match($0,/cache/)-12) "\t" substr($0, match($0,/responseTime/)+14,match($0,/hostname/)-match($0,/responseTime/)-16)"\t" substr($0, match($0,/uri/)+8,match($0,/scheme/)-match($0,/uri/)-11)}'
+
+tail -f idam_access.log| awk '  (NF && /get/){ a=substr($0,match($0,/timestamp/)+24,8);b= substr($0,match($0,/uri/)+7,match($0,/ssotoken/)-match($0,/uri/)-10);c= substr($1,match($1,/status/)+8,3);d= substr($0, match($0,/responseTime/)+14,5);}  {print substr(a,1,8)"\t" c "\t" d "\t" b }'
+
+tail -1000000 prod.media.api.log| awk 'BEGIN {print "Time,ResponseCode,Count";} (NF && /login/) {arr[substr(strftime("%r", substr($0,match($0,/timestamp/)+12,10)),1,4) "0," substr($0,match($0,/status/)+9,3)]++;} END {for (var in arr) print var  "," arr[var]; delete arr}'
+
+
+cat prod.media.api.log| awk 'BEGIN {print "ResponseCode , Cache_Hit/Miss , Responsetime , timestamp , api" }(NF) {b=substr($0,match($0,/status/)+9,1);a=substr($0,match($0,/timestamp/)+12,10);if(a>=1477679400000 && b==5){print substr($0,match($0,/status/)+9,3) " , " substr($0,match($0,/cache/)+9,match($0,/timestamp/)-match($0,/cache/)-12) " , " substr($0, match($0,/responseTime/)+14,match($0,/hostname/)-match($0,/responseTime/)-16) " , " substr($0,match($0,/timestamp/)+12,10) " , " substr($0, match($0,/uri/)+8,match($0,/scheme/)-match($0,/uri/)-11)}}' > /tmp/data042.csv
+
+
+ tail -f prod.media.api.log| awk '(NF && /play/) {print strftime("%r", substr($0,match($0,/timestamp/)+12,10)) "\t" substr($0,match($0,/status/)+9,3) "\t" substr($0,match($0,/cache/)+9,match($0,/timestamp/)-match($0,/cache/)-12) "\t" substr($0, match($0,/responseTime/)+14,match($0,/hostname/)-match($0,/responseTime/)-16)"\t" substr($0, match($0,/uri/)+8,match($0,/scheme/)-match($0,/uri/)-11)}'
+
+ ---For user recommned and 504 and 502 error---
+ tail -f prod.media.api.log| awk -F "status\": |,\"http-user-agent|uri\": \"|\",\"scheme|cache\": \"|\",\"timestamp\": |,\"app-version|responseTime\":|,\"hostname" '(NF && $2~/504|502/) {print substr(strftime("%r",$7),1,8) "\t" $2 "\t" $6 "\t" $9 "\t" $4 }'
+ 
+chnage the  /login/ by play,serach API like that
+
+============================================
+---API001-Music---
+
+On the hour basis
+grep -aih "01/Mar/2017" access.log|awk '{ print $1 " " $4 " " $10}'|awk '{print substr($2,2,14) " " $1 " " $3}'
+tail -f access.log| grep -aih "01/Mar/2017" | awk '{ print $1 " " $4 " " $10}'|awk '{print substr($2,2,14) " " $1 " " $3}'
+
+head -500000 access.log| awk ' BEGIN {Hr[1]="03";i=0;j=0;k=1;reqS[k]=0; reqF[k]=0;reqT[k]=0;reqE[k]=0;} ($0~/login|verify|idam/) { if ($8~/userhistory/) a=substr($8,1,match($8,/userhistory/)+11); else a=$8; if(substr($4,14,2)==Hr[k]) {if($(NF-2)>1) reqE[k]=reqE[k]+1; if ($10 ~/2[0-9][0-9]/) reqS[k]=reqS[k]+1; else if ($10~/5[0-9][0-9]/) reqT[k]=reqT[k]+1; else reqF[k]=reqF[k]+1;} else {print Hr[k], reqS[k], reqT[k], reqF[k], reqE[k]; k=k+1;i=1;Hr[k]=substr($4,14,2);}; {print substr($4,14,2) "\t" $10 "\t" $(NF-2)  "\t" a}} END {print Hr[k], reqS[k], reqT[k], reqF[k], reqE[k]}'
+
+cat access.log| awk ' BEGIN {Hr="00";i=0;reqS=0; reqF=0;reqT=0;reqE1=0;reqE5=0;print "Hours" "," "200OK" "," "TimedOut" "," "4xx" "," ">1s" "," " >5s"} ($0~/login|verify|idam/) { if ($8~/userhistory/) a=substr($8,1,match($8,/userhistory/)+11); else a=$8; if(substr($4,14,2)==Hr) {if($(NF-2)>5) reqE5=reqE5+1; else if ($(NF-2)>1) reqE1=reqE1+1 ; if ($10 ~/2[0-9][0-9]/) reqS=reqS+1; else if ($10~/5[0-9][0-9]/) reqT=reqT+1; else reqF=reqF+1;} else {print Hr "," reqS "," reqT "," reqF "," reqE1 "," reqE5; k=k+1;i=1;Hr=substr($4,14,2);reqS=0; reqF=0;reqT=0;reqE5=0;reqE1=0}} END {print Hr "," reqS "," reqT "," reqF "," reqE1 "," reqE5}'
+
+======================================================
+
+cat access_jiovod.log| awk ' BEGIN {i=0;j=0} {if ($10~/2[0-9][0-9]/) i=i+1; else j=j+1;} END {print i,j,j/(i+j)*100}'
+cat access_jiobeats.log-20161003| awk ' BEGIN {i=0;j=0} {if ($10~/2[0-9][0-9]/) i=i+1; else j=j+1;} END {print i,j,j/(i+j)*100}'
+cat access_jiobeats.log-20161003| awk ' BEGIN {i=0;0;j=0} {if ($10~/2[0-9][0-9]/) i=i+1; else j=j+1;} END {print i,j,j/(i+j)*100}'
+cat access_jiobeats.log-20161003| awk ' BEGIN {i=0;0;j=0} {if ($10~/2[0-9][0-9]/) i=i+1; else j=j+1;} END {print i,j}'
+cat access_jiobeats.log-20161003| awk ' BEGIN {i=0;0;j=0} {if ($10~2[0-9][0-9]) i=i+1; else j=j+1} END {print i,j}'
+cat access_jiobeats.log-20161003| awk '{if ($10=!200){ print substr($4,length($4)-7,8) "\t" $10 "\t" $8 "\t"}}'
+ 
+ 
+ tail -f access_jiobeats.log| awk '{if ($10=!200){ print substr($4,length($4)-7,8) "\t" $10 "\t" $8 "\t"}}'
+tail  -f /var/log/nginx/mdpServer_127.0.0.1:7021.log| awk '{ print substr($1,match($1, /fullApiPath/)+15,match($1,/appName/)-match($1, /fullApiPath/)-18) "\t"  substr($2,match($2,/appname/)+10,match($2,/appversion/)-match($2,/appname/)-13) "\t"  substr($0, match($0, /\"code\"/)+7,3) "\t" substr($0, match($0,/respTime/)+10,match(substr($0, match($0,/respTime/)+10,10),",")-1)}'
+tail  -f mdpServer_127.0.0.1:7021.log| awk '{ print substr($1,match($1, /fullApiPath/)+15,match($1,/appName/)-match($1, /fullApiPath/)-18) "\t"  substr($2,match($2,/appname/)+10,match($2,/appversion/)-match($2,/appname/)-13) "\t"  substr($0, match($0, /\"code\"/)+7,3) "\t" substr($0, match($0,/respTime/)+10,match(substr($0, match($0,/respTime/)+10,10),",")-1)}'
+
